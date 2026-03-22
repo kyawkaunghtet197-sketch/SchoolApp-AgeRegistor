@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <title>Age Summary</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">စာရင်းသွင်းရန်</a> | <a href="/ages">အသက်အလိုက်အကျဉ်း</a> | <a href="/details">အသေးစိတ်</a> | <a href="/calculator">Age Calc</a>
+    </nav>
+
+    <h2>အသက်အလိုက် ကျောင်းသားဦးရေ အကျဉ်းချုပ်</h2>
+    
+    <form action="/ages" method="POST">
+        <label>သတ်မှတ်ရက်စွဲ (d.m.yyyy): </label>
+        <input type="text" name="ref_date" value="{{ ref_date }}" placeholder="01.06.2026">
+        <button type="submit" class="btn">တွက်ချက်မည်</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>အသက်</th>
+                <th>ဦးရေ (စုစုပေါင်း)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for age, count in age_summary.items() %}
+            <tr>
+                <td>{{ age }} နှစ်</td>
+                <td>{{ count }} ဦး</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

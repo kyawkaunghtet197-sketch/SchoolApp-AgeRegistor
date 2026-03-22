@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <title>Grade-wise Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Table Layout ကို သေချာအောင် ဤနေရာတွင်ပါ ထပ်ဖြည့်ထားသည် */
+        .grade-section {
+            margin-bottom: 50px;
+            padding: 20px;
+            border: 1px solid #ffffff33;
+            border-radius: 10px;
+        }
+        .flex-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 15px;
+            align-items: flex-start; /* အပေါ်ကနေ ညီအောင်ထားမည် */
+        }
+        .summary-table {
+            width: 250px; /* အသက်ဇယားကို အရွယ်အစား ပုံသေထားမည် */
+            flex-shrink: 0;
+        }
+        .detail-table {
+            flex-grow: 1; /* အမည်စာရင်းဇယားကို ကျန်တဲ့နေရာအပြည့်ယူစေမည် */
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background-color: white;
+            color: black;
+        }
+        th, td {
+            border: 1px solid #333 !important; /* Border ကို မြင်သာအောင် အတင်းအကျပ်ပြခိုင်းခြင်း */
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #004d31;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">စာရင်းသွင်းရန်</a> | <a href="/ages">အသက်အလိုက်အကျဉ်း</a> | <a href="/details">အသေးစိတ်</a> | <a href="/calculator">Age Calc</a>
+    </nav>
+
+    <h2>အတန်းအလိုက် အသက်အရွယ်ခွဲခြားမှု (Details)</h2>
+
+    {% for grade, ages in details.items() %}
+    <div class="grade-section">
+        <h3 style="color: #00ff88; border-left: 5px solid #00ff88; padding-left: 10px;">{{ grade }}</h3>
+        
+        {% for age, student_list in ages.items() %}
+        <div class="flex-container">
+            
+            <div class="summary-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>အသက်</th>
+                            <th>ဦးရေ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>{{ age }} နှစ်</td>
+                            <td>{{ student_list|length }} ဦး</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="detail-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">စဉ်</th>
+                            <th>အမည်</th>
+                            <th>အတန်း</th>
+                            <th>မွေးသက္ကရာဇ်</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in student_list %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td style="text-align: left; padding-left: 15px;">{{ s.name }}</td>
+                            <td>{{ s.grade }}</td>
+                            <td>{{ s.dob.strftime('%d-%m-%Y') }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <hr style="border: 0.1px solid #ffffff11; margin: 20px 0;">
+        {% endfor %}
+    </div>
+    {% endfor %}
+</body>
+</html>

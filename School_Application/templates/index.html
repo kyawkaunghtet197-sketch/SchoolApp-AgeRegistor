@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <title>School App - Data Entry</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">စာရင်းသွင်းရန်</a> | 
+        <a href="/ages">အသက်အလိုက်အကျဉ်း</a> | 
+        <a href="/details">အသေးစိတ်</a> | 
+        <a href="/calculator">Age Calc</a>
+    </nav>
+
+    <h2>ကျောင်းသားအသစ် စာရင်းသွင်းရန်</h2>
+    <div class="container">
+        <form action="/" method="POST" style="margin-bottom: 30px;">
+            <input type="text" name="name" placeholder="အမည်" required>
+            <input type="text" name="grade" placeholder="အတန်း (ဥပမာ- Grade 5)" required>
+            <input type="date" name="dob" required>
+            <button type="submit" class="btn">သိမ်းဆည်းမည်</button>
+        </form>
+
+        <hr>
+
+        <h3>Excel မှ အချက်အလက်များသွင်းရန်</h3>
+        <form action="/import" method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" accept=".xlsx, .xls" required>
+            <button type="submit" class="btn">Import Excel</button>
+        </form>
+    </div>
+    
+    <div style="display: flex; gap: 10px; align-items: center;">
+    <form action="/import" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" accept=".xlsx, .xls" required>
+        <button type="submit" class="btn">Import Excel</button>
+    </form>
+
+    <form action="/delete_all" method="POST" onsubmit="return confirm('သတိပေးချက် - ဒေတာအားလုံး ပျက်သွားပါလိမ့်မည်။ တကယ်ဖျက်မှာလား?');">
+        <button type="submit" class="btn" style="background-color: #ff4d4d; color: white; border-bottom: 3px solid #b30000;">
+            Delete All Data
+        </button>
+    </form>
+</div>
+
+    <h3>လက်ရှိကျောင်းသားစာရင်း</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>အမည်</th>
+                <th>အတန်း</th>
+                <th>မွေးသက္ကရာဇ်</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>{{ s.name }}</td>
+                <td>{{ s.grade }}</td>
+                <td>{{ s.dob.strftime('%d-%m-%Y') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

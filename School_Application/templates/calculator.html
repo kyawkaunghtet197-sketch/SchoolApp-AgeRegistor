@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <title>General Age Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/">စာရင်းသွင်းရန်</a> | <a href="/ages">အသက်အလိုက်အကျဉ်း</a> | <a href="/details">အသေးစိတ်</a> | <a href="/calculator">Age Calc</a>
+    </nav>
+
+    <h2>General Age Calculator</h2>
+
+    <div class="container" style="text-align: center;">
+        <form action="/calculator" method="POST">
+            <div>
+                <label>မွေးသက္ကရာဇ်:</label><br>
+                <input type="date" name="dob" required>
+            </div>
+            <br>
+            <div>
+                <label>နှိုင်းယှဉ်မည့်ရက်စွဲ (d.m.yyyy):</label><br>
+                <input type="text" name="ref_date" placeholder="01.06.2026">
+            </div>
+            <br>
+            <button type="submit" class="btn">အသက်တွက်မည်</button>
+        </form>
+
+        {% if result is not none %}
+        <div style="margin-top: 30px; font-size: 24px;">
+            ရလဒ် - <strong style="color: #00ff88;">{{ result }} နှစ်</strong> ဖြစ်ပါသည်။
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

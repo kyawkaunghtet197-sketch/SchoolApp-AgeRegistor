@@ -1,0 +1,129 @@
+/* တစ်ကိုယ်လုံးစာ Basic Setting */
+body {
+    background-color: #002b1a; /* Dark Green */
+    color: white;
+    font-family: 'Pyidaungsu', sans-serif;
+    margin: 40px;
+}
+
+/* Navigation Menu သီးသန့် Button Design */
+nav {
+    background-color: #003d25;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+}
+
+nav a {
+    color: #ffffff !important;
+    text-decoration: none !important;
+    background-color: #005c3c;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    display: inline-block;
+    transition: all 0.2s ease;
+    border-bottom: 4px solid #002b1a;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+nav a:hover {
+    background-color: #007a50;
+    transform: translateY(-2px);
+}
+
+nav a:active {
+    transform: translateY(4px); /* ကျွံဝင်သွားသော effect */
+    border-bottom: 0px solid transparent;
+    box-shadow: inset 0 4px 8px rgba(0,0,0,0.5);
+}
+
+/* Input Boxes & Manual Entry Buttons */
+input[type="text"], input[type="date"], input[type="file"] {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #005c3c;
+    background-color: #f0fdf4;
+    margin-right: 10px;
+}
+
+/* Form ထဲက "သိမ်းဆည်းမည်" နှင့် "Import" Button များ */
+.btn, button[type="submit"] {
+    background-color: #ffffff;
+    color: #002b1a;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    border-bottom: 3px solid #ccc;
+}
+
+.btn:active, button[type="submit"]:active {
+    transform: translateY(2px);
+    border-bottom: none;
+}
+
+/* Table Style ကို ပြန်ပြင်ခြင်း (Screenshot ထဲမှာ ပြန့်နေတာ ပြင်ဖို့) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    color: #333;
+    margin-top: 20px;
+    border-radius: 8px;
+    overflow: hidden; /* ထောင့်လေးတွေ ဝိုင်းသွားအောင် */
+}
+
+th {
+    background-color: #004d31;
+    color: white;
+    padding: 15px;
+    border: 1px solid #003d25;
+}
+
+td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2; /* စာရင်းကြည့်ရလွယ်အောင် တစ်ကြောင်းကျော်အရောင်ချယ်ခြင်း */
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #ffffff33;
+    margin: 30px 0;
+}
+/* Mobile Responsive Part */
+@media (max-width: 768px) {
+    body {
+        margin: 15px;
+    }
+    nav {
+        flex-direction: column; /* ဖုန်းမှာ menu ကို အပေါ်အောက် ပြောင်းမည် */
+        gap: 10px;
+    }
+    nav a {
+        text-align: center;
+        width: 100%;
+        padding: 10px;
+    }
+    table {
+        display: block;
+        overflow-x: auto; /* ဇယားကွက်ကြီးနေရင် ဘေးသို့ ရွှေ့ကြည့်နိုင်ရန် */
+        white-space: nowrap;
+    }
+    .flex-container {
+        flex-direction: column; /* Detail page က ဇယားနှစ်ခုကို အပေါ်အောက် ပြောင်းမည် */
+    }
+    .summary-table, .detail-table {
+        width: 100% !important;
+    }
+}
